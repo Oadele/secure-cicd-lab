@@ -1,0 +1,7 @@
+rules:
+  - id: flask-reflected-html-fstring
+    languages: [python]
+    severity: ERROR
+    message: "Potential reflected XSS: do not return HTML using an f-string that includes user-controlled input. Use templates with escaping."
+    patterns:
+      - pattern: return f"...{$EXPR}..."

@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: secure-cicd-lab:local
+    ports:
+      - "5000:5000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
