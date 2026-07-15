@@ -20,7 +20,8 @@ def health():
 @app.get("/search")
 def search():
     q = request.args.get("q", "")
-    return f"<h2>Search results for: {q}</h2>"
+    # Fixed version: Jinja escapes user input by default.
+    return render_template_string("<h2>Search results for: {{ q }}</h2>", q=q)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
