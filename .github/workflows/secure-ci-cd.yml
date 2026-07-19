@@ -35,7 +35,7 @@ jobs:
 
       - name: SAST with Semgrep custom rules
         run: |
-          python -m semgrep scan --config .semgrep --error . --json --output semgrep.json
+          semgrep scan --config .semgrep --error . --json --output semgrep.json
 
       - name: Upload Semgrep report
         if: always()
