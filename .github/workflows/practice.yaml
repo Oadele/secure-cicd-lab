@@ -1,0 +1,16 @@
+permissions:
+    contents: read
+    
+    
+jobs:
+    test-application:
+        name: Test Flask Application
+        runs-on: ubuntu-latest
+        
+        
+        steps:
+            - name: Download source code
+              uses: actions/checkout@v4
+              
+            - name: Check Python version
+              run: python3 --version
